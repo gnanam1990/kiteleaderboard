@@ -2,6 +2,8 @@
 
 Ranked lists of top addresses on the [Kite](https://gokite.ai) blockchain. Sister project to [AgentID](https://agentid-seven.vercel.app).
 
+**Live:** [kiteleaderboard.vercel.app](https://kiteleaderboard.vercel.app)
+
 Three live leaderboards:
 
 1. **Top KITE holders** — ranked by native KITE balance
@@ -26,6 +28,16 @@ pnpm dev      # http://localhost:3000
 pnpm build
 pnpm lint     # tsc --noEmit
 ```
+
+## Deploy
+
+Production is deployed on Vercel:
+
+- Live app: [https://kiteleaderboard.vercel.app](https://kiteleaderboard.vercel.app)
+- Vercel project: `kiteleaderboard`
+- Framework preset: Vite
+- Build command: `pnpm build`
+- Output directory: `dist`
 
 ## Endpoints used
 
