@@ -208,8 +208,11 @@ export default function App() {
             decimals: tokenInfo ? parseInt(tokenInfo.decimals, 10) || 18 : 18,
             symbol: tokenInfo?.symbol ?? "TOKEN",
           };
+          // Include decimals/symbol in the cache key so a board fetched before the
+          // token metadata loads (placeholder decimals=18/symbol="TOKEN") can't poison
+          // the cache for the same token once the real decimals/symbol are known.
           data = await cached(
-            `board:token:${network}:${selectedToken.toLowerCase()}`,
+            `board:token:${network}:${selectedToken.toLowerCase()}:${ctx.decimals}:${ctx.symbol}`,
             CACHE_TTL_MS,
             () => topTokenHolders(selectedToken, ctx, network)
           );
@@ -231,7 +234,9 @@ export default function App() {
         }
       }
     },
-    [activeTab, network, selectedToken]
+    // `tokens` is included so the token board refetches once token metadata
+    // (decimals/symbol) loads, instead of staying stuck on placeholder values.
+    [activeTab, network, selectedToken, tokens]
   );
 
   // Stats + tokens load with network
